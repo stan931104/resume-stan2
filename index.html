@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鄭世揚 個人履歷 - 學號 113022025</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333; line-height: 1.6; padding: 20px; min-height: 100vh;
+        }
+        .resume { 
+            max-width: 1000px; margin: 0 auto; 
+            background: white; border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); overflow: hidden; 
+            display: flex;
+        }
+        .left { flex: 1; background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; padding: 40px 30px; }
+        .right { flex: 2; padding: 40px; }
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        h2 { color: #FF6B6B; font-size: 1.8em; margin-bottom: 20px; position: relative; }
+        h2::after { content: ''; position: absolute; bottom: -10px; left: 0; width: 50px; height: 4px; background: #FF6B6B; }
+        h3 { color: #555; font-size: 1.3em; margin-bottom: 15px; }
+        .info-list { list-style: none; }
+        .info-list li { margin-bottom: 15px; display: flex; align-items: center; }
+        .info-list i { margin-right: 10px; font-size: 1.2em; }
+        .skills { margin-top: 30px; }
+        .skill-bar { margin-bottom: 20px; }
+        .skill-name { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; }
+        .bar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #FF6B6B, #FF8E8E); transition: width 2s ease-in-out; }
+        .experience-item, .education-item { margin-bottom: 25px; }
+        .date { color: #FF6B6B; font-weight: bold; }
+        .btn-download { background: #FF6B6B; color: white; border: none; padding: 12px 30px; border-radius: 25px; cursor: pointer; font-size: 1.1em; margin-top: 20px; transition: transform 0.3s; }
+        .btn-download:hover { transform: scale(1.05); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .right > * { animation: fadeIn 0.8s ease-out forwards; }
+        .right > *:nth-child(1) { animation-delay: 0.1s; }
+        .right > *:nth-child(2) { animation-delay: 0.2s; }
+        .right > *:nth-child(3) { animation-delay: 0.3s; }
+        @media (max-width: 768px) { .resume { flex-direction: column; } .left { padding: 30px 20px; } }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <div class="left">
+            <h1>鄭世揚 (Stan)</h1>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">大學生 / 前端開發愛好者</p>
+            <ul class="info-list">
+                <li>📧 stan@example.com</li>
+                <li>📱 0912-345-678</li>
+                <li>📍 台灣台中市</li>
+                <li>🎓 學號：113022025</li>
+                <li>💻 GitHub: stan113</li>
+            </ul>
+            <div class="skills">
+                <h3>技能指標</h3>
+                <div class="skill-bar">
+                    <div class="skill-name"><span>HTML/CSS</span><span>85%</span></div>
+                    <div class="bar"><div class="bar-fill" data-width="85"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name"><span>JavaScript</span><span>70%</span></div>
+                    <div class="bar"><div class="bar-fill" data-width="70"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name"><span>Git & GitHub</span><span>60%</span></div>
+                    <div class="bar"><div class="bar-fill" data-width="60"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <h2>關於我</h2>
+            <p>台中大學生，熱愛前端開發與版本控制。正在學習 Git/GitHub，擅長打造互動網頁。最近完成個人履歷網站專案，追求簡潔美觀的設計。[memory:41][memory:42]</p>
+            
+            <h2>學歷背景</h2>
+            <div class="education-item">
+                <div class="date">2023.09 - 現在</div>
+                <h3>XX大學 資訊工程系</h3>
+                <p>學號 113022025，积极參與程式社團，專注網頁開發學習。</p>
+            </div>
+            
+            <h2>專案經驗</h2>
+            <div class="experience-item">
+                <div class="date">2025.12</div>
+                <h3>個人履歷網頁 (GitHub Pages)</h3>
+                <p>使用 HTML、CSS、JavaScript 打造響應式履歷網站，包含動畫效果與技能進度條，並部署到 GitHub Pages。[web:44][web:46]</p>
+            </div>
+            <div class="experience-item">
+                <div class="date">2025.12</div>
+                <h3>Git/GitHub 練習專案</h3>
+                <p>實作版本控制完整流程，解決合併衝突，提升協作能力。</p>
+            </div>
+            
+            <button class="btn-download" onclick="downloadResume()">下載 PDF 版本</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fills = document.querySelectorAll('.bar-fill');
+            fills.forEach(fill => {
+                const width = fill.getAttribute('data-width');
+                fill.style.width = '0%';
+                setTimeout(() => { fill.style.width = width + '%'; }, 500);
+            });
+        });
+        function downloadResume() {
+            alert('履歷已準備好！按 Ctrl+P 選擇儲存為 PDF。');
+            window.print();
+        }
+    </script>
+</body>
+</html>
